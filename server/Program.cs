@@ -33,6 +33,8 @@ using (var scope = app.Services.CreateScope())
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    // Swagger UI over the OpenAPI document generated above: http://localhost:5020/swagger
+    app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "TaskFlow API v1"));
 }
 
 app.UseCors(CorsPolicy);
