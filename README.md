@@ -1,79 +1,66 @@
 # TaskFlow
 
-A small full-stack task manager built to practice a clean React + .NET setup end to end: a typed REST API backed by SQLite, and a React frontend that consumes it. UI follows a flat, Material Design–inspired dark theme — solid surfaces, elevation shadows instead of blur, and Material's color/typography system.
+Gestor de tareas full stack: una API REST en ASP.NET Core con SQLite y un frontend en React con TypeScript que la consume. Lo hice para practicar un flujo completo de React y .NET, con tipos de punta a punta.
 
-![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
-![EF Core](https://img.shields.io/badge/EF%20Core-SQLite-3E4E88?logo=sqlite&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-lightgrey)
+**In English:** full-stack task manager, built to practice an end-to-end React + .NET setup: an ASP.NET Core REST API with SQLite, documented with Swagger, and a typed React + TypeScript front end.
 
-![TaskFlow board](screenshots/taskflow-board.png)
+![Tablero de TaskFlow](screenshots/taskflow-board.png)
 
 <details>
-<summary>Mobile view</summary>
+<summary>Vista en el celular</summary>
 
-![TaskFlow on mobile](screenshots/taskflow-mobile.png)
+![TaskFlow en el celular](screenshots/taskflow-mobile.png)
 
 </details>
 
-## Stack
+## Qué hace
 
-| Layer    | Tech                                                |
-| -------- | ---------------------------------------------------- |
-| Frontend | React 19, TypeScript, Vite                            |
-| Backend  | ASP.NET Core Web API (.NET 10), C#                     |
-| Data     | Entity Framework Core + SQLite                         |
-| Other    | CORS, EF Core migrations, seeded sample data            |
+- Crear, completar y borrar tareas.
+- Categoría y prioridad (baja, media, alta) por tarea.
+- Fecha límite opcional; las tareas vencidas se marcan en la pantalla.
+- Filtrar por categoría y ocultar las completadas.
+- Actualización optimista: completar o borrar se ve al instante y se deshace si la API falla.
+- La misma forma de tarea viaja tipada por las dos puntas: DTOs en el backend y cliente tipado en el frontend.
 
-## Design
+## Tecnologías
 
-The UI leans on core Material Design principles adapted to a flat aesthetic:
+React 19 · TypeScript · Vite · ASP.NET Core Web API (.NET 10) · C# · Entity Framework Core · SQLite · OpenAPI y Swagger UI
 
-- **Flat surfaces, no blur** — cards and inputs use solid dark surface colors (`#1e1e1e`–`#2e2e2e`) instead of glassmorphism/backdrop-filter.
-- **Elevation over transparency** — depth comes from layered `box-shadow` recipes (Material's 1dp/2dp/4dp elevation levels), not blur or opacity.
-- **Material color roles** — a single primary accent plus semantic colors (`success`/`warning`/`error`) drive priority tags and state, all defined as CSS custom properties.
-- **Roboto** as the type family, Material's default.
-
-## Features
-
-- Create, complete, and delete tasks
-- Category and priority (Low / Medium / High) per task
-- Optional due date, with overdue tasks flagged in the UI
-- Filter by category and hide completed tasks
-- Optimistic UI updates (toggling/deleting feels instant, rolls back on API failure)
-- Typed API client on the frontend, typed DTOs on the backend — the same task shape flows through both ends
-
-## Project structure
+## Arquitectura
 
 ```
 taskflow/
-├── server/          ASP.NET Core Web API
-│   ├── Controllers/ TasksController (REST endpoints)
-│   ├── Models/       TaskItem entity + TaskPriority enum
-│   ├── Data/          EF Core DbContext + seed data
-│   ├── DTOs/           Request/response shapes
-│   └── Migrations/   EF Core migrations
+├── server/           API en ASP.NET Core
+│   ├── Controllers/  TasksController, los endpoints REST
+│   ├── Models/       Entidad TaskItem y enum TaskPriority
+│   ├── Data/         DbContext de EF Core y datos de ejemplo
+│   ├── DTOs/         Formas de pedido y respuesta
+│   └── Migrations/   Migraciones de EF Core
 └── client/           React + TypeScript (Vite)
     └── src/
-        ├── api/        Typed fetch client
+        ├── api/        Cliente fetch tipado
         ├── components/ TaskForm, TaskCard, FilterBar
-        ├── types.ts    Shared Task/Priority types
-        └── App.tsx     App state, filtering, data flow
+        ├── types.ts    Tipos Task y Priority
+        └── App.tsx     Estado, filtros y flujo de datos
 ```
 
-## Running it locally
+**Diseño de la interfaz:** tema oscuro plano inspirado en Material Design. Superficies sólidas en vez de transparencias, profundidad con sombras de elevación, colores semánticos (éxito, aviso, error) en variables CSS y la tipografía Roboto.
 
-You'll need the [.NET SDK](https://dotnet.microsoft.com/download) (8+) and [Node.js](https://nodejs.org/) (18+).
+## Requisitos
 
-**1. Backend** (runs on `http://localhost:5020`, applies EF Core migrations and seeds sample data automatically on first run):
+- [.NET SDK 10](https://dotnet.microsoft.com/download)
+- [Node.js](https://nodejs.org/) 22 o más nuevo
+
+## Instalación
+
+**1. Backend**, en <http://localhost:5020>. La primera vez aplica las migraciones y carga datos de ejemplo:
 
 ```bash
 cd server
 dotnet run
 ```
 
-**2. Frontend** (runs on `http://localhost:5173`):
+**2. Frontend**, en <http://localhost:5173>:
 
 ```bash
 cd client
@@ -81,27 +68,42 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173` — the app fetches tasks from the API on load.
+Abre <http://localhost:5173>: la página trae las tareas de la API al cargar.
 
-> The frontend's API base URL defaults to `http://localhost:5020/api`. Override it with a `VITE_API_URL` env var if you run the backend elsewhere.
+El frontend busca la API en `http://localhost:5020/api`. Si la corres en otro lado, define la variable `VITE_API_URL`.
 
-## API
+## Documentación de la API
 
-| Method | Route                    | Description                  |
-| ------ | ------------------------- | ----------------------------- |
-| GET    | `/api/tasks`                | List tasks (`?category=`, `?isCompleted=`) |
-| GET    | `/api/tasks/{id}`            | Get a single task              |
-| POST   | `/api/tasks`                | Create a task                   |
-| PUT    | `/api/tasks/{id}`            | Replace a task                  |
-| PATCH  | `/api/tasks/{id}/toggle`    | Toggle completion               |
-| DELETE | `/api/tasks/{id}`            | Delete a task                    |
+Con el backend corriendo en modo desarrollo:
 
-## Possible next steps
+- Swagger: <http://localhost:5020/swagger>
+- OpenAPI en JSON: <http://localhost:5020/openapi/v1.json>
 
-- User accounts + JWT auth (multi-user boards)
-- Drag-and-drop reordering
-- Integration tests for the API (WebApplicationFactory + xUnit)
+![Documentación Swagger](docs/swagger.png)
 
----
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | `/api/tasks` | Lista las tareas (`?category=`, `?isCompleted=`) |
+| GET | `/api/tasks/{id}` | Una tarea |
+| POST | `/api/tasks` | Crea una tarea |
+| PUT | `/api/tasks/{id}` | Reemplaza una tarea |
+| PATCH | `/api/tasks/{id}/toggle` | Marca o desmarca como completada |
+| DELETE | `/api/tasks/{id}` | Borra una tarea |
 
-Built by [RodX](https://rodx75.github.io/Rodx/) — [portfolio](https://rodx75.github.io/Rodx/)
+## Pruebas
+
+Todavía no tiene pruebas automáticas. Están en los próximos pasos.
+
+## Próximos pasos
+
+- Pruebas de integración de la API con `WebApplicationFactory` y xUnit.
+- Cuentas de usuario con autenticación JWT.
+- Reordenar tareas arrastrándolas.
+
+## Autor
+
+Rodrigo Robles López · [Portafolio](https://rodx99.github.io/Rodx/) · [GitHub](https://github.com/Rodx99)
+
+## Licencia
+
+[MIT](LICENSE)
