@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { tasksApi } from "./api/tasks";
+import { isDemo, tasksApi } from "./api/tasks";
 import { FilterBar } from "./components/FilterBar";
 import { TaskCard } from "./components/TaskCard";
 import { TaskForm } from "./components/TaskForm";
@@ -67,6 +67,11 @@ export default function App() {
         <div>
           <h1>TaskFlow</h1>
           <p>React + TypeScript frontend · ASP.NET Core + SQLite backend</p>
+          {isDemo && (
+            <p className="app__demo">
+              Live demo: your tasks are saved in this browser. The full version uses the ASP.NET Core API.
+            </p>
+          )}
         </div>
         <div className="app__stats">
           <span>{doneCount}</span> / {tasks.length} done
