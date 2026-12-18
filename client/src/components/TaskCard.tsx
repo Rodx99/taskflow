@@ -1,3 +1,4 @@
+import { formatDueDate, isOverdue as isTaskOverdue } from "../dueDate";
 import type { Task } from "../types";
 
 interface Props {
@@ -6,17 +7,9 @@ interface Props {
   onDelete: (id: number) => void;
 }
 
-function formatDate(value: string | null) {
-  if (!value) return null;
-  return new Date(value).toLocaleDateString(undefined, {
-    month: "short",
-    day: "numeric",
-  });
-}
-
 export function TaskCard({ task, onToggle, onDelete }: Props) {
-  const dueDate = formatDate(task.dueDate);
-  const isOverdue = !task.isCompleted && task.dueDate && new Date(task.dueDate) < new Date();
+  const dueDate = formatDueDate(task.dueDate);
+  const isOverdue = isTaskOverdue(task, new Date());
 
   return (
     <article className={`task-card task-card--${task.priority.toLowerCase()} ${task.isCompleted ? "task-card--done" : ""}`}>
