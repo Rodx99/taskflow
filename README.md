@@ -97,7 +97,7 @@ Con el backend corriendo en modo desarrollo:
 
 ## Pruebas
 
-Las del frontend cubren el modo demo: crear, completar, editar y borrar, los límites de la API y qué pasa si los datos guardados están dañados o el navegador bloquea el almacenamiento.
+Las del frontend cubren el modo demo (crear, completar, editar y borrar, los límites de la API y qué pasa si los datos guardados están dañados o el navegador bloquea el almacenamiento) y las fechas límite, que se prueban en la hora de Bolivia (UTC−4) para que no se muestren un día antes.
 
 ```bash
 cd client
