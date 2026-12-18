@@ -19,6 +19,11 @@
   color: var(--text-medium);
 }
 
+.app__header .app__demo {
+  color: var(--primary);
+  font-weight: 500;
+}
+
 .app__stats {
   background: var(--surface-2);
   border-radius: var(--radius-pill);

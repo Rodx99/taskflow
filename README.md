@@ -2,7 +2,9 @@
 
 Gestor de tareas full stack: una API REST en ASP.NET Core con SQLite y un frontend en React con TypeScript que la consume. Lo hice para practicar un flujo completo de React y .NET, con tipos de punta a punta.
 
-**In English:** full-stack task manager, built to practice an end-to-end React + .NET setup: an ASP.NET Core REST API with SQLite, documented with Swagger, and a typed React + TypeScript front end.
+**Pruébalo en vivo:** <https://rodx99.github.io/taskflow/>. Es una demo sin servidor: las tareas se guardan en tu navegador.
+
+**In English:** full-stack task manager, built to practice an end-to-end React + .NET setup: an ASP.NET Core REST API with SQLite, documented with Swagger, and a typed React + TypeScript front end. Try the live demo at <https://rodx99.github.io/taskflow/> (no backend: tasks are saved in your browser).
 
 ![Tablero de TaskFlow](screenshots/taskflow-board.png)
 
@@ -21,6 +23,7 @@ Gestor de tareas full stack: una API REST en ASP.NET Core con SQLite y un fronte
 - Filtrar por categoría y ocultar las completadas.
 - Actualización optimista: completar o borrar se ve al instante y se deshace si la API falla.
 - La misma forma de tarea viaja tipada por las dos puntas: DTOs en el backend y cliente tipado en el frontend.
+- Demo en GitHub Pages: el mismo frontend, compilado en modo demo, guarda las tareas en el navegador (`localStorage`) con los mismos datos de ejemplo, el mismo orden y los mismos límites que la API.
 
 ## Tecnologías
 
@@ -38,7 +41,7 @@ taskflow/
 │   └── Migrations/   Migraciones de EF Core
 └── client/           React + TypeScript (Vite)
     └── src/
-        ├── api/        Cliente fetch tipado
+        ├── api/        Cliente fetch tipado y el modo demo en el navegador
         ├── components/ TaskForm, TaskCard, FilterBar
         ├── types.ts    Tipos Task y Priority
         └── App.tsx     Estado, filtros y flujo de datos
@@ -72,6 +75,8 @@ Abre <http://localhost:5173>: la página trae las tareas de la API al cargar.
 
 El frontend busca la API en `http://localhost:5020/api`. Si la corres en otro lado, define la variable `VITE_API_URL`.
 
+**Demo sin backend:** `npm run build:demo` compila la versión que se publica en GitHub Pages, que guarda las tareas en el navegador en vez de llamar a la API.
+
 ## Documentación de la API
 
 Con el backend corriendo en modo desarrollo:
@@ -92,7 +97,14 @@ Con el backend corriendo en modo desarrollo:
 
 ## Pruebas
 
-Todavía no tiene pruebas automáticas. Están en los próximos pasos.
+Las del frontend cubren el modo demo: crear, completar, editar y borrar, los límites de la API y qué pasa si los datos guardados están dañados o el navegador bloquea el almacenamiento.
+
+```bash
+cd client
+npm test
+```
+
+Corren en GitHub Actions con cada cambio, antes de publicar la demo.
 
 ## Próximos pasos
 
